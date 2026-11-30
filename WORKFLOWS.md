@@ -130,7 +130,7 @@ During an approved issue, retrieve relevant knowledge and capture only durable o
 
 Use [teaching](skills/teaching/SKILL.md) (testing) for a read-only walkthrough of completed work. It uses the current session by default. To focus the walkthrough, include an issue, PR, commit range, or agent report.
 
-In Codex, invoke the installed skill with `$teaching`. In Claude Code, set the installed skill to **User invocable only** in `/skills`, then invoke it with `/teaching`. In a client that can read the skill file, explicitly ask it to use `skills/teaching/SKILL.md`.
+In Codex, invoke the installed skill with `$teaching`. In Claude Code, invoke the installed skill with `/teaching`. In a client that can read the skill file, explicitly ask it to use `skills/teaching/SKILL.md`.
 
 Use [retro](skills/retro/SKILL.md) to improve the AI workflow, [mentor](agents/mentor.md) to learn during implementation, [learning-notes](skills/learning-notes/SKILL.md) to maintain notes, and [learning-coach](project-instructions/learning-coach.md) for ongoing roadmap-based study.
 

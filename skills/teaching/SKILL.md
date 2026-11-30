@@ -1,6 +1,7 @@
 ---
 name: teaching
 description: Use when the user explicitly invokes teaching to understand and practice concepts from completed AI-assisted engineering work.
+disable-model-invocation: true
 ---
 
 # Teaching
