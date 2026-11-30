@@ -32,6 +32,7 @@ Use the matching section below for the complete steps, links, and boundaries. No
 | Adopting configuration into an existing project | [Existing project adoption](#existing-project-adoption) |
 | Reviewing configuration that's already in use | [Existing project maintenance](#existing-project-maintenance) |
 | Retrieving or reviewing durable project knowledge | [Project knowledge](#project-knowledge) |
+| Understanding and practicing concepts from completed AI-assisted work | [Teach a completed change](#teach-a-completed-change) |
 | Creating, cleaning, or reviewing personal learning notes | [Personal learning notes](#personal-learning-notes) |
 | Creating a multi-chat workspace | [New ChatGPT or Claude Project](#new-chatgpt-or-claude-project) |
 | Researching or comparing options | [Research and comparison](#research-and-comparison) |
@@ -124,6 +125,14 @@ Project-specific behavior and architecture take priority over reusable defaults.
 Use `project-knowledge` when relevant durable context can inform a task, when an approved decision or verified lesson should be preserved, or when the user explicitly requests a Knowledge Review. Start with the repository's `knowledge/README.md` when it exists, then search only notes relevant to the current task. GitHub keeps issue and pull request history; knowledge notes link to that history rather than copying it. Do not create notes for routine changes.
 
 During an approved issue, retrieve relevant knowledge and capture only durable outcomes. During PR review, check relevant notes against the diff and offer a review if material contradictions emerge. For existing-project adoption, inspect local knowledge and instructions, then recommend `ADD`, `KEEP EXISTING`, `REPLACE`, or `SKIP`; do not add knowledge files or replace instructions unconditionally. Run a full Knowledge Review only on request. See [project-knowledge](skills/project-knowledge/SKILL.md).
+
+## Teach a completed change
+
+Use [teaching](skills/teaching/SKILL.md) (testing) for a read-only walkthrough of completed work. It uses the current session by default. To focus the walkthrough, include an issue, PR, commit range, or agent report.
+
+In Codex, invoke the installed skill with `$teaching`. In Claude Code, set the installed skill to **User invocable only** in `/skills`, then invoke it with `/teaching`. In a client that can read the skill file, explicitly ask it to use `skills/teaching/SKILL.md`.
+
+Use [retro](skills/retro/SKILL.md) to improve the AI workflow, [mentor](agents/mentor.md) to learn during implementation, [learning-notes](skills/learning-notes/SKILL.md) to maintain notes, and [learning-coach](project-instructions/learning-coach.md) for ongoing roadmap-based study.
 
 ## Personal learning notes
 
