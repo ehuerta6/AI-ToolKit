@@ -135,6 +135,12 @@ Research a question and compare options using current, traceable evidence and ex
 
 ## Learning and study
 
+### `teaching` (testing)
+
+Path: `skills/teaching/SKILL.md`
+
+Walk through completed AI-assisted work with source references, tradeoffs, and a knowledge check. The session is read-only and runs on explicit invocation. See [Teach a completed change](WORKFLOWS.md#teach-a-completed-change) for client-specific invocation.
+
 ### `learning-notes` (testing)
 
 Path: `skills/learning-notes/SKILL.md`
