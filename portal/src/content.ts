@@ -1,3 +1,5 @@
+import profilesData from "../../setup/profiles.json";
+
 export type CategoryId =
   "skills" | "agents" | "rules" | "templates" | "project-instructions";
 
@@ -7,6 +9,7 @@ export type CatalogItem = {
   title: string;
   description: string;
   path: string;
+  skillSlug?: string;
 };
 
 type RawModule = { default: string };
@@ -23,7 +26,7 @@ const markdownFiles = import.meta.glob<string>(
 );
 
 const guidesModule = import.meta.glob<RawModule>(
-  ["../../README.md", "../../WORKFLOWS.md"],
+  ["../../README.md", "../../WORKFLOWS.md", "../../AGENTS.md", "../../knowledge/README.md"],
   { query: "?raw" },
 );
 
@@ -125,12 +128,17 @@ export const catalog: CatalogItem[] = Object.entries(markdownFiles)
     const canonical = categoryAndPath(fileKey);
     if (!canonical) return [];
     const id = canonical.path.replace(/\.md$/i, "");
+    const skillSlug =
+      canonical.category === "skills"
+        ? canonical.path.split("/")[1]
+        : undefined;
     const pathItem: CatalogItem = {
       id,
       category: canonical.category,
       title: titleFromPath(canonical.category, canonical.path),
       description: categoryDescriptions[canonical.category],
       path: canonical.path,
+      skillSlug,
     };
     return [
       {
@@ -147,7 +155,13 @@ export async function loadMarkdown(item: CatalogItem) {
   return content;
 }
 
-export async function loadGuide(path: "README.md" | "WORKFLOWS.md") {
+export type GuidePath =
+  | "README.md"
+  | "WORKFLOWS.md"
+  | "AGENTS.md"
+  | "knowledge/README.md";
+
+export async function loadGuide(path: GuidePath) {
   const file = guidesModule[`../../${path}`];
   if (!file) throw new Error(`Could not load canonical file: ${path}`);
   return (await file()).default;
@@ -173,5 +187,11 @@ export const categoryCounts = Object.fromEntries(
     catalog.filter((item) => item.category === id).length,
   ]),
 ) as Record<CategoryId, number>;
+
+export const skillProfiles = profilesData.profiles as Record<
+  string,
+  { description: string; skills: string[] }
+>;
+export const toolkitRepoSlug = profilesData.repository;
 
 export { categoryTitles };

@@ -358,6 +358,83 @@ templates/DECISION.md
 Do not create decision records for trivial choices.
 
 
+## UI/UX critique, audit, and polish
+
+Use `impeccable` for frontend UI design, critique ("roast"), accessibility/responsiveness audit, or bounded visual polish. Ground decisions in `rules/ui.md` and the product brief before changing styling.
+
+## Stack-specific work (Firebase & Supabase/PostgreSQL)
+
+- **Firebase projects:** load `skills/firebase/SKILL.md` together with `rules/security.md` when working on Auth, Firestore, Security Rules, Emulators, Functions, or Storage.
+- **Supabase / PostgreSQL projects:** invoke `agents/supabase-database-reviewer.md` for schema changes, migrations, RLS policies, and SQL function privileges.
+
+## Security audit
+
+Invoke `agents/security-auditor.md` (with `rules/security.md`) before merging or releasing changes that touch authentication, authorization, database/security rules, external integrations, untrusted inputs, or sensitive data flows.
+
+## Technical writing, agent instructions, and docs sync
+
+- Use `unslop` to clean inflated or low-signal technical prose and `humanizer` to restore natural voice while preserving facts (grounded in `rules/writing.md`).
+- Use `writing-for-agents` when authoring or trimming `AGENTS.md`, `SKILL.md`, or prompts.
+- Invoke `agents/docs-maintainer.md` after meaningful code or workflow changes to synchronize `README.md`, `WORKFLOWS.md`, `docs/`, and `knowledge/`.
+
+## Learning alongside implementation
+
+Invoke `agents/mentor.md` (opt-in) when understanding the engineering tradeoffs matters alongside completing the task. Do not enable mentor mode automatically when direct implementation is requested.
+
+## Handing a scoped task to a coding agent
+
+Use `templates/AGENT_TASK.md` to draft a compact, model-agnostic prompt for Codex, Claude Code, or another coding agent, then verify the returned diff and checks independently.
+
+## Workflow Playbooks (End-to-End Recipes)
+
+Playbooks combine skills, agents, rules, and templates into repeatable sequences for common engineering, adversarial debate, deep research, and career jobs (informed by [Issue #115](knowledge/decisions/ecosystem-comparison-pstack-pocock.md) and [Runbook Design Principles](knowledge/decisions/adversarial-and-research-runbooks.md)). Skip steps that add no signal. All **18 interactive runbooks** with copyable kickoff prompts are browsable in the Developer Portal under **Playbooks**.
+
+### Adversarial & Debate Runbooks
+
+- **Multi-Agent Debate & Decision Council:** `adversarial-discovery` → optional `research-and-compare` → `templates/DECISION.md` → optional `agents/spec-reviewer.md`. Run 3–5 blind passes with distinct lenses, max 2–3 bounded challenge rounds (anti-sycophancy), preserve minority dissent, hold human gate.
+- **Adversarial Product & Architecture Design:** `adversarial-design` → `product-grill`/`grill-me` → selective `adversarial-discovery` + `prototype` → `to-spec` → `agents/spec-reviewer.md`.
+- **Idea, Pitch or Spec Roast:** `project-viability` → `product-grill`/`grill-me` → optional `adversarial-discovery`. Extract falsifiable hypotheses, attack from skeptic lenses, conclude `BUILD` / `VALIDATE FIRST` / `DON'T BUILD`.
+- **UI/UX Visual Roast & Verified Repair:** `impeccable` (`Critique` + `Audit`) → `verify-change` (real viewport inspection) → `agents/pr-reviewer.md` (`rules/ui.md`).
+- **High-Stakes Adversarial Code & Security Panel:** `agents/pr-reviewer.md` + `agents/security-auditor.md` + `agents/supabase-database-reviewer.md` (or `skills/firebase/SKILL.md`) → binding patch → `verify-change` (`rules/security.md`).
+
+### Deep Web Research Runbooks
+
+- **Deep Web Research Fan-Out & Decision Matrix:** `research-and-compare` (1 researcher per option + 1 cross-cutting contrast researcher with controlled overlap) → `templates/DECISION.md` (cited matrix + flip thresholds).
+- **Pro vs. Con Anti-Hype Due Diligence:** `research-and-compare` (bipolar Pro-Evidence vs. Red-Team Contra-Evidence, excluding SEO fluff) → `adversarial-discovery` (1 rebuttal round) → `Adopt / Trial / Reject` verdict.
+- **Volatile Info & Freshness Arbitration:** `research-and-compare` (official docs, changelogs, recent analyses) → deterministic freshness/authority arbitration (flag equal-authority ties as `OPEN CONFLICT`) → optional `project-knowledge`.
+
+### Engineering, Audit & Learning Runbooks
+
+- **Idea to Shipped Feature:** `project-viability` → `product-grill`/`grill-me` → optional `prototype` → `to-spec` (`templates/SPEC.md`) → `agents/spec-reviewer.md` → `to-issues` → `implement-issue` → `verify-change` → `agents/pr-reviewer.md` → `github-flow`.
+- **Single Issue Delivery:** Check open PRs (`rules/github.md`) → `implement-issue` → `verify-change` → `agents/pr-reviewer.md` → `github-flow` (`Closes #<issue>`).
+- **Multi-Issue Batch Execution:** `issue-flow` (`templates/BATCH.md`) → `agents/batch-orchestrator.md` → `agents/pr-reviewer.md` per PR → `retro`.
+- **Bug Investigation & Regression Fix:** `templates/BUG_REPORT.md` → `debug-with-evidence` → `agents/test-engineer.md` → `verify-change` → `agents/pr-reviewer.md` → `github-flow`.
+- **Real-App Verification Harness & Maintenance:** `create-verification-skill` / `maintain-verification-skill` → `verify-change`.
+- **Project Adoption & AI Config Audit:** `project-audit` → `ai-config-builder` (`ADD / KEEP EXISTING / REPLACE / SKIP`) → `writing-for-agents`.
+- **Docs, Knowledge & Post-PR Compounding:** `agents/docs-maintainer.md` → `project-knowledge` → `unslop` → `retro` → `python3 scripts/validate_catalog.py`.
+- **Session Handoff & Coding-Agent Delegation:** `handoff` (`templates/HANDOFF.md` / `templates/AGENT_TASK.md`) → independent `verify-change` on returned claims.
+- **Active Learning & Study Loop:** `project-instructions/TRACE.md` or `project-instructions/learning-coach.md` + optional `agents/mentor.md` → `learning-notes`.
+- **Resume Roast, Claim-Guard & Interview Prep:** `resume-review` + `project-instructions/resume-reviews.md` → `humanizer`/`unslop` → `project-instructions/interview-prep.md`.
+
+## Automatic Workflow Selection (Signal Routing)
+
+Agents and operators can match an incoming request to a playbook using the primary signal:
+
+| Signal in request | Default Runbook / Entry |
+| --- | --- |
+| Contested decision / debate between agents | Multi-Agent Debate & Decision Council (`adversarial-discovery`) |
+| "Roast this idea/spec/pitch" / viability | Idea, Pitch or Spec Roast (`project-viability` + `grill-me`) |
+| Compare 3+ tools/vendors online / deep research | Deep Web Research Fan-Out & Decision Matrix (`research-and-compare`) |
+| Evaluate hyped tech / due diligence | Pro vs. Con Anti-Hype Due Diligence (`research-and-compare` + `adversarial-discovery`) |
+| Fast-changing APIs, pricing, conflicting docs | Volatile Info & Freshness Arbitration (`research-and-compare`) |
+| Single approved `#issue` | Single Issue Delivery (`implement-issue`) |
+| Multiple open issues / "Arma un flow" | Multi-Issue Batch Execution (`issue-flow` → `batch-orchestrator`) |
+| Failing test, error stack, regression | Bug Investigation & Regression Fix (`debug-with-evidence` + `BUG_REPORT.md`) |
+| "Roast this UI", layout, a11y, polish | UI/UX Visual Roast & Verified Repair (`impeccable` + `rules/ui.md`) |
+| Auth, RLS, Firestore rules, secrets, migrations | High-Stakes Adversarial Code & Security Panel (`security-auditor` / `supabase-database-reviewer` / `firebase`) |
+| Stale README, catalog drift, prompt cleanup | Docs, Knowledge & Post-PR Compounding (`docs-maintainer` + `unslop`) |
+| Study, exam prep, or resume/interview prep | Active Learning Loop (`TRACE`) / Resume Roast (`resume-review`) |
+
 ## Core principle
 
 AI Toolkit preserves canonical rules, templates, project instructions, agents, and skills. Prefer shipping relevant operational guidance through self-contained installable skills, without copying entire artifacts or changing their boundaries. `npx skills` does not install Codex agent TOML files, general rules, or Project Instructions.

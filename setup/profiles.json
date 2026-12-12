@@ -1,0 +1,75 @@
+{
+  "repository": "ehuerta6/AI-ToolKit",
+  "profiles": {
+    "core": {
+      "description": "Essential daily engineering workflow (Git, implementation, debugging, verification, review).",
+      "skills": [
+        "github-flow",
+        "implement-issue",
+        "debug-with-evidence",
+        "verify-change",
+        "review-pr",
+        "handoff"
+      ]
+    },
+    "planning": {
+      "description": "Idea viability, structured grilling, specs, issue slicing, and research.",
+      "skills": [
+        "project-viability",
+        "product-grill",
+        "grill-me",
+        "prototype",
+        "to-spec",
+        "to-issues",
+        "issue-flow",
+        "research-and-compare"
+      ]
+    },
+    "fullstack": {
+      "description": "End-to-end product engineering including UI polish, Firebase, and verification generators.",
+      "skills": [
+        "github-flow",
+        "implement-issue",
+        "debug-with-evidence",
+        "verify-change",
+        "create-verification-skill",
+        "maintain-verification-skill",
+        "review-pr",
+        "impeccable",
+        "firebase",
+        "handoff"
+      ]
+    },
+    "review": {
+      "description": "Independent PR review, auditing, verification, and retrospectives.",
+      "skills": [
+        "review-pr",
+        "verify-change",
+        "project-audit",
+        "retro",
+        "unslop"
+      ]
+    },
+    "writing": {
+      "description": "Technical prose cleanup, humanization, agent instructions, and resumes.",
+      "skills": [
+        "unslop",
+        "humanizer",
+        "writing-for-agents",
+        "research-and-compare",
+        "resume-review"
+      ]
+    },
+    "student": {
+      "description": "Study notes, research, viability checks, resumes, and core engineering.",
+      "skills": [
+        "learning-notes",
+        "research-and-compare",
+        "resume-review",
+        "debug-with-evidence",
+        "github-flow",
+        "humanizer"
+      ]
+    }
+  }
+}

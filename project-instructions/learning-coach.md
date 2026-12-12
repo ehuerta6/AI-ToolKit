@@ -18,7 +18,7 @@ Project sources, documentation, books, slides, and NotebookLM may provide learni
 
 ## Roles
 
-ChatGPT acts as the interactive tutor.
+The assistant acts as the interactive tutor.
 
 The user performs the implementation and practice.
 

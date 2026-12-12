@@ -47,6 +47,8 @@ Commits should describe what changed, not narrate the development process.
 
 Read the full issue and relevant comments before implementation.
 
+Before starting implementation on an issue, check open PRs to confirm no implementation is already in progress.
+
 Treat accepted scope and acceptance criteria as constraints.
 
 Do not silently expand the issue.
@@ -63,6 +65,8 @@ A PR should make it easy to understand:
 Link implementation issues with:
 
 `Closes #<issue-number>`
+
+Reference related non-closing issues or concurrent PRs explicitly (for example, `Related to #<number>` or `Depends on #<number>`) so humans and agents keep full traceability.
 
 Do not duplicate the entire issue body.
 

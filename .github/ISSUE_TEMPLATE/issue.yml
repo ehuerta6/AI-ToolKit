@@ -13,6 +13,14 @@ body:
     validations:
       required: true
   - type: textarea
+    id: what_to_build
+    attributes:
+      label: What to build
+      description: Describe the complete behavior this issue delivers. Focus on the result rather than a layer-by-layer implementation checklist.
+      placeholder: Describe the expected end-to-end behavior.
+    validations:
+      required: false
+  - type: textarea
     id: acceptance_criteria
     attributes:
       label: Acceptance criteria
@@ -27,6 +35,12 @@ body:
     attributes:
       label: Parent or related context (optional)
       description: Link a parent spec, issue, or other relevant context.
+  - type: input
+    id: blocked_by
+    attributes:
+      label: Blocked by (optional)
+      description: List blocking issues (e.g., #12, #15) or leave empty if none.
+      placeholder: None
   - type: textarea
     id: notes
     attributes:
