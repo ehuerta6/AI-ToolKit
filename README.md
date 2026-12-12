@@ -369,6 +369,18 @@ Path: `agents/test-engineer.md`
 
 Design high-value tests around meaningful behavior, regressions, invariants, and critical flows.
 
+### `security-auditor`
+
+Path: `agents/security-auditor.md`
+
+Independent read-only reviewer for trust boundaries, authentication vs authorization, secrets, and untrusted inputs.
+
+### `docs-maintainer`
+
+Path: `agents/docs-maintainer.md`
+
+Synchronize repository documentation, guides, changelogs, and `knowledge/` notes against verified code changes without editing application logic.
+
 # Rules
 
 Rules contain stable engineering constraints.
@@ -444,6 +456,12 @@ Implementation strategy derived from an approved spec.
 Path: `templates/ISSUE.md`
 
 Focused GitHub Issue structure.
+
+## `BUG_REPORT`
+
+Path: `templates/BUG_REPORT.md`
+
+Reproducible bug and regression report structure aligned with `.github/ISSUE_TEMPLATE/bug.yml`.
 
 ## `PULL_REQUEST`
 
@@ -542,10 +560,13 @@ For long-running, multi-chat research projects with shared sources, findings, de
 - `rules/` — stable engineering constraints
 - `templates/` — reusable artifact structures
 - `project-instructions/` — reusable multi-chat project behavior
+- `setup/` — profile installer CLI (`setup/install.py`), curated profiles (`setup/profiles.json`), and Codex agent TOML generator
+- `knowledge/` — durable repository decisions and ecosystem comparisons (`knowledge/README.md`)
+- `scripts/` — catalog validator (`scripts/validate_catalog.py`) and automatic Issue/PR linking (`scripts/auto_link.py`)
 - `AGENTS.md` — instructions for agents working inside this repository
-- `WORKFLOWS.md` — scenario-based guide for choosing workflows
+- `WORKFLOWS.md` — scenario-based guide and end-to-end Workflow Playbooks
 
-Run basic catalog consistency checks with `python3 scripts/validate_catalog.py`.
+Run catalog consistency checks with `python3 scripts/validate_catalog.py` and list installable skill profiles with `python3 setup/install.py --list-profiles`.
 
 # Principles
 

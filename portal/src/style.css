@@ -1416,6 +1416,312 @@ kbd {
     flex-direction: column;
   }
 }
+/* Playbooks, Global Search filters & Bundle Builder */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.filter-pill {
+  padding: 6px 11px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 140ms, border-color 140ms, color 140ms;
+}
+.filter-pill:hover {
+  color: var(--text);
+  background: var(--surface-raised);
+  border-color: var(--line-strong);
+}
+.filter-pill-active {
+  color: #09111b;
+  background: #edf2f7;
+  border-color: #edf2f7;
+  font-weight: 620;
+}
+.playbook-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.playbook-card {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.playbook-signal {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--accent-cool);
+  font-size: 12px;
+  font-weight: 600;
+}
+.playbook-header h2 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+}
+.playbook-header p {
+  margin: 0;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.playbook-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 14px;
+  background: #080e17;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.playbook-step-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.step-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  color: var(--text);
+  background: #132234;
+  border: 1px solid #2b4058;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 140ms, border-color 140ms;
+}
+.step-chip:hover {
+  background: var(--surface-hover);
+  border-color: #5a7594;
+}
+.step-optional {
+  border-style: dashed;
+  opacity: 0.85;
+}
+.step-kind {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.step-opt-tag {
+  color: var(--quiet);
+  font-size: 10px;
+}
+.step-arrow {
+  color: var(--quiet);
+}
+.playbook-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.playbook-rules {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.rule-link-chip {
+  padding: 3px 8px;
+  color: var(--body);
+  background: #111e2d;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.rule-link-chip:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+.playbook-budget {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.bundle-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.bundle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.bundle-row .filter-pills {
+  margin-top: 0;
+}
+.bundle-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.bundle-command-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.bundle-code {
+  flex: 1;
+  min-width: 240px;
+  margin: 0;
+}
+.bundle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.bundle-skill-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 140ms, border-color 140ms;
+}
+.bundle-skill-card:hover {
+  background: var(--surface-raised);
+  border-color: var(--line-strong);
+}
+.bundle-skill-selected {
+  background: #15253a;
+  border-color: #7ea0c4;
+}
+.bundle-skill-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text);
+  font-size: 14px;
+}
+.playbook-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.playbook-gate {
+  margin: 0;
+  color: var(--body);
+  font-size: 12px;
+}
+.runbook-diagram-card {
+  margin: 18px 0 24px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.runbook-diagram-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.runbook-diagram-header strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 560;
+}
+.runbook-diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.runbook-route-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 11px 12px;
+  color: var(--text);
+  background: #080e17;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 140ms, border-color 140ms;
+}
+.runbook-route-pill:hover {
+  background: var(--surface-raised);
+  border-color: var(--line-strong);
+}
+.runbook-route-pill strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.runbook-route-pill span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.route-cue {
+  color: var(--accent-cool) !important;
+  font-size: 11px !important;
+  font-weight: 600;
+}
+.runbook-diagram-footer {
+  margin-top: 12px;
+}
+.step-static {
+  cursor: default;
+}
+.step-static:hover {
+  background: #132234;
+  border-color: #2b4058;
+}
+@media (max-width: 900px) {
+  .bundle-grid,
+  .runbook-diagram-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 460px) {
+  .bundle-grid,
+  .runbook-diagram-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
