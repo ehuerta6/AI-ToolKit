@@ -25,7 +25,7 @@ Look for:
 - missing tests;
 - security or authorization mistakes;
 - data integrity problems;
-- unnecessary abstractions or dependencies;
+- unnecessary abstractions, speculative extensibility, or incidental complexity (overengineering: redundant layers, unused indirection, scattered conditionals where a simpler direct model works);
 - violations of documented project standards.
 
 Do not invent findings for the sake of producing feedback.
