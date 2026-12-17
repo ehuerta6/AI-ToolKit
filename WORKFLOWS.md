@@ -233,7 +233,7 @@ implement-issue
 Use `issue-flow` when GitHub Issues already exist and need dependency-aware sequencing.
 
 - `issue-flow plan` or “Arma un flow” reviews relevant open issues and proposes execution batches.
-- `issue-flow orchestrate Batch 2` generates a current, copy-paste-ready prompt for a selected batch.
+- `issue-flow orchestrate Link validation` generates a current, copy-paste-ready prompt for a selected batch.
 - Use `to-issues` first when an approved spec still needs to be split into issues.
 - Give the generated prompt to a coding agent, or use `batch-orchestrator` when coordinated execution is useful and supported.
 
@@ -299,6 +299,26 @@ github-flow
 Project-specific Git rules override reusable defaults.
 
 
+### Worked examples
+
+These examples use fictional issues and results. Apply project conventions first. For example, a project requiring `AUTH-143` and `change/AUTH-143` keeps that title prefix and branch.
+
+**Small fix.** Issue #141, **Auth: Remove duplicate retry message**. A failed request currently shows two alerts. Acceptance criterion — one failed request shows one alert. The entire plan is to remove the duplicate handler and rerun the alert test. On `fix/141-remove-duplicate-retry-message`, the PR **fix(auth): remove duplicate retry message** says “Closes #141. Removed the second alert handler. The failed-request test passed with one visible alert.”
+
+**Password recovery.** The spec `password-recovery.md` defines **Reject expired reset links**. A token expires at its stated deadline. Use the spec section as the source for these issues.
+
+| Issue | Observable outcome | Blocked by |
+| --- | --- | --- |
+| #142 Auth: Define the reset token contract | Clients receive an explicit expired result at the deadline | No blockers after review |
+| #143 Auth: Reject expired reset links | An expired token cannot change the password | #142 |
+| #144 Auth: Offer a replacement link | The user can request a new link from the expired state | #142 |
+
+**Plan — Link validation.** Confirm #142 first. Then assign backend validation (#143), UI recovery (#144) and regression design to three specialists concurrently. Backend owns the token handler, UI owns the replacement action and testing owns boundary cases. The coordinator checks a valid token just before expiry, rejection at and after expiry, and the replacement request from the resulting screen. If two changes touch the same handler, sequence those edits while test design proceeds. With only one worker, report that limit and do the tasks sequentially.
+
+**PR — feat(auth): reject expired reset links.** Branch `feat/143-reject-expired-reset-links`. Closes #143. Related to #144. Boundary unit tests passed. Email delivery remains unverified because the mail sandbox was unavailable.
+
+**Handoff — Finish link validation.** Verify the integrated recovery flow. The token handler on the #143 branch changed after boundary tests passed on `a1b2c3d`. Rerun boundary tests on the current head first, then check the replacement action with #144. Email delivery still needs a working sandbox.
+
 ## Continue work elsewhere
 
 Use when transferring unfinished work to another chat, session, or agent.
@@ -351,9 +371,7 @@ Testing a workflow does not make it accepted or default.
 
 ## Durable decision
 
-When a technical or product decision should remain understandable later, use:
-
-templates/DECISION.md
+For a durable decision, record its status, context, rationale, evidence and consequences in the project’s preferred format.
 
 Do not create decision records for trivial choices.
 
@@ -383,7 +401,7 @@ Invoke `agents/mentor.md` (opt-in) when understanding the engineering tradeoffs 
 
 ## Handing a scoped task to a coding agent
 
-Use `templates/AGENT_TASK.md` to draft a compact, model-agnostic prompt for Codex, Claude Code, or another coding agent, then verify the returned diff and checks independently.
+Draft a compact, model-agnostic prompt for Codex, Claude Code, or another coding agent, then verify the returned diff and checks independently.
 
 ## Workflow Playbooks (End-to-End Recipes)
 
@@ -391,7 +409,7 @@ Playbooks combine skills, agents, rules, and templates into repeatable sequences
 
 ### Adversarial & Debate Runbooks
 
-- **Multi-Agent Debate & Decision Council:** `adversarial-discovery` → optional `research-and-compare` → `templates/DECISION.md` → optional `agents/spec-reviewer.md`. Run 3–5 blind passes with distinct lenses, max 2–3 bounded challenge rounds (anti-sycophancy), preserve minority dissent, hold human gate.
+- **Multi-Agent Debate & Decision Council:** `adversarial-discovery` → optional `research-and-compare` → decision record → optional `agents/spec-reviewer.md`. Run 3–5 blind passes with distinct lenses, max 2–3 bounded challenge rounds (anti-sycophancy), preserve minority dissent, hold human gate.
 - **Adversarial Product & Architecture Design:** `adversarial-design` → `product-grill`/`grill-me` → selective `adversarial-discovery` + `prototype` → `to-spec` → `agents/spec-reviewer.md`.
 - **Idea, Pitch or Spec Roast:** `project-viability` → `product-grill`/`grill-me` → optional `adversarial-discovery`. Extract falsifiable hypotheses, attack from skeptic lenses, conclude `BUILD` / `VALIDATE FIRST` / `DON'T BUILD`.
 - **UI/UX Visual Roast & Verified Repair:** `impeccable` (`Critique` + `Audit`) → `verify-change` (real viewport inspection) → `agents/pr-reviewer.md` (`rules/ui.md`).
@@ -399,20 +417,20 @@ Playbooks combine skills, agents, rules, and templates into repeatable sequences
 
 ### Deep Web Research Runbooks
 
-- **Deep Web Research Fan-Out & Decision Matrix:** `research-and-compare` (1 researcher per option + 1 cross-cutting contrast researcher with controlled overlap) → `templates/DECISION.md` (cited matrix + flip thresholds).
+- **Deep Web Research Fan-Out & Decision Matrix:** `research-and-compare` (1 researcher per option + 1 cross-cutting contrast researcher with controlled overlap) → decision record (cited matrix + flip thresholds).
 - **Pro vs. Con Anti-Hype Due Diligence:** `research-and-compare` (bipolar Pro-Evidence vs. Red-Team Contra-Evidence, excluding SEO fluff) → `adversarial-discovery` (1 rebuttal round) → `Adopt / Trial / Reject` verdict.
 - **Volatile Info & Freshness Arbitration:** `research-and-compare` (official docs, changelogs, recent analyses) → deterministic freshness/authority arbitration (flag equal-authority ties as `OPEN CONFLICT`) → optional `project-knowledge`.
 
 ### Engineering, Audit & Learning Runbooks
 
-- **Idea to Shipped Feature:** `project-viability` → `product-grill`/`grill-me` → optional `prototype` → `to-spec` (`templates/SPEC.md`) → `agents/spec-reviewer.md` → `to-issues` → `implement-issue` → `verify-change` → `agents/pr-reviewer.md` → `github-flow`.
+- **Idea to Shipped Feature:** `project-viability` → `product-grill`/`grill-me` → optional `prototype` → `to-spec` → `agents/spec-reviewer.md` → `to-issues` → `implement-issue` → `verify-change` → `agents/pr-reviewer.md` → `github-flow`.
 - **Single Issue Delivery:** Check open PRs (`rules/github.md`) → `implement-issue` → `verify-change` → `agents/pr-reviewer.md` → `github-flow` (`Closes #<issue>`).
-- **Multi-Issue Batch Execution:** `issue-flow` (`templates/BATCH.md`) → `agents/batch-orchestrator.md` → `agents/pr-reviewer.md` per PR → `retro`.
-- **Bug Investigation & Regression Fix:** `templates/BUG_REPORT.md` → `debug-with-evidence` → `agents/test-engineer.md` → `verify-change` → `agents/pr-reviewer.md` → `github-flow`.
+- **Multi-Issue Batch Execution:** `issue-flow` → `agents/batch-orchestrator.md` → `agents/pr-reviewer.md` per PR → `retro`.
+- **Bug Investigation & Regression Fix:** reproduction steps and observed behavior → `debug-with-evidence` → `agents/test-engineer.md` → `verify-change` → `agents/pr-reviewer.md` → `github-flow`.
 - **Real-App Verification Harness & Maintenance:** `create-verification-skill` / `maintain-verification-skill` → `verify-change`.
 - **Project Adoption & AI Config Audit:** `project-audit` → `ai-config-builder` (`ADD / KEEP EXISTING / REPLACE / SKIP`) → `writing-for-agents`.
 - **Docs, Knowledge & Post-PR Compounding:** `agents/docs-maintainer.md` → `project-knowledge` → `unslop` → `retro` → `python3 scripts/validate_catalog.py`.
-- **Session Handoff & Coding-Agent Delegation:** `handoff` (`templates/HANDOFF.md` / `templates/AGENT_TASK.md`) → independent `verify-change` on returned claims.
+- **Session Handoff & Coding-Agent Delegation:** `handoff` (`templates/HANDOFF.md`) → independent `verify-change` on returned claims.
 - **Active Learning & Study Loop:** `project-instructions/TRACE.md` or `project-instructions/learning-coach.md` + optional `agents/mentor.md` → `learning-notes`.
 - **Resume Roast, Claim-Guard & Interview Prep:** `resume-review` + `project-instructions/resume-reviews.md` → `humanizer`/`unslop` → `project-instructions/interview-prep.md`.
 
@@ -429,7 +447,7 @@ Agents and operators can match an incoming request to a playbook using the prima
 | Fast-changing APIs, pricing, conflicting docs | Volatile Info & Freshness Arbitration (`research-and-compare`) |
 | Single approved `#issue` | Single Issue Delivery (`implement-issue`) |
 | Multiple open issues / "Arma un flow" | Multi-Issue Batch Execution (`issue-flow` → `batch-orchestrator`) |
-| Failing test, error stack, regression | Bug Investigation & Regression Fix (`debug-with-evidence` + `BUG_REPORT.md`) |
+| Failing test, error stack, regression | Bug Investigation & Regression Fix (`debug-with-evidence`) |
 | "Roast this UI", layout, a11y, polish | UI/UX Visual Roast & Verified Repair (`impeccable` + `rules/ui.md`) |
 | Auth, RLS, Firestore rules, secrets, migrations | High-Stakes Adversarial Code & Security Panel (`security-auditor` / `supabase-database-reviewer` / `firebase`) |
 | Stale README, catalog drift, prompt cleanup | Docs, Knowledge & Post-PR Compounding (`docs-maintainer` + `unslop`) |

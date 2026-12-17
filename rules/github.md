@@ -16,6 +16,8 @@ Do not mix unrelated work into the same commit or pull request.
 
 For normal collaborative repositories, prefer short-lived branches from the latest `main`.
 
+For issue work, use `type/number-short-description`, for example `feat/143-reject-expired-reset-links`. Omit the number when there is no issue.
+
 Common prefixes:
 
 - `feat/`
@@ -31,7 +33,7 @@ Respect that project decision.
 
 ## Commits
 
-Use Conventional Commit-style messages when the project does not specify otherwise.
+Use Conventional Commit-style messages and match the PR title’s area when applicable, for example `feat(auth): reject expired reset links`.
 
 Examples:
 
@@ -45,6 +47,8 @@ Commits should describe what changed, not narrate the development process.
 
 ## Issues
 
+Title new issues `Area: Action + description`, for example `Auth: Reject expired reset links`. Describe the outcome, link its source when available and give observable acceptance criteria. Use native dependency links where possible.
+
 Read the full issue and relevant comments before implementation.
 
 Before starting implementation on an issue, check open PRs to confirm no implementation is already in progress.
@@ -54,6 +58,8 @@ Treat accepted scope and acceptance criteria as constraints.
 Do not silently expand the issue.
 
 ## Pull requests
+
+Use the same type, scope and vocabulary as the main change in the PR title.
 
 A PR should make it easy to understand:
 

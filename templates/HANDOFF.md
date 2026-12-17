@@ -1,49 +1,25 @@
-# Handoff: <task>
+# <Task name>
 
 ## Goal
 
-What are we trying to achieve?
+<Outcome the user wants>
 
 ## Current state
 
-What is already complete?
+<What is complete and where to find the work>
 
-## Decisions
+## Next action
 
-- <decision that affects future work>
+<First concrete step. If blocked, identify what must be resolved first.>
 
-## Relevant artifacts
+## Verification
 
-- Spec: <path/link>
-- Issues: <links>
-- PR: <link>
-- Documentation: <path/link>
-- Other: <path/link>
+<Separate passed, failed and unverified work. If the work changed after testing, identify the tested revision and what to rerun.>
 
-Reference existing sources instead of copying them.
+## Context
+
+<Keep only decisions, source links and suggested skills that affect continuation. Omit unused sections.>
 
 ## Remaining work
 
-- <next useful action>
-
-## Blockers or open questions
-
-- <blocker/question or none>
-
-## Verification state
-
-### Passed
-
-- <check>
-
-### Failed
-
-- <check and reason>
-
-### Not verified
-
-- <gap>
-
-## Suggested skills
-
-- `<skill-name>`
+<Additional steps or open questions beyond the first action>

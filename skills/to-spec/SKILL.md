@@ -25,7 +25,9 @@ This skill synthesizes decisions that already exist. It does not conduct another
 
 ## Specification structure
 
-# Spec: <feature name>
+Follow project conventions first. Otherwise use a descriptive title such as `Password recovery` and a kebab-case filename such as `password-recovery.md`. Use short sentence-case headings. Name distinct requirements by behavior, such as `Reject expired reset links`, so issues can link to them directly. Skip artificial numbering for specs, requirements and acceptance criteria. Remove unused prompts and sections.
+
+# <Feature name>
 
 ## Problem
 
@@ -83,7 +85,7 @@ Use the project's existing test and validation strategy where possible. For inte
 
 List unresolved decisions that would require guessing during implementation.
 
-Use `None` when no meaningful questions remain.
+Omit this section when no meaningful questions remain.
 
 ## Rules
 

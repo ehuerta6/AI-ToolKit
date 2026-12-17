@@ -67,6 +67,10 @@ Do not bundle cleanup or refactors that are not required.
 
 ### 4. Implement incrementally
 
+Handle simple tasks directly. For independent work within this issue, identify prerequisites and shared interfaces. Propose each specialist’s scope, deliverable and integration check. Planning alone starts no workers.
+
+During authorized execution, dispatch independent tasks concurrently when the project and runtime permit. Sequence only dependent or conflicting edits. If a split is infeasible, explain why and continue available work sequentially. As coordinator, verify the combined result and report actual assignments and verification gaps.
+
 Make focused edits. For large, risky, uncertain, or hard-to-review changes,
 work through a few coherent increments that can each be inspected and checked.
 After each meaningful increment, run its focused check and inspect the product
@@ -117,7 +121,7 @@ Look for:
 
 ### 7. Prepare delivery
 
-Use `github-flow` for commit and PR conventions.
+Follow project conventions. Use `github-flow` when installed. Otherwise default to `type/issue-description` with the issue number and `type(scope): description` for commits and PRs. Use `Closes #…` for resolved issues and `Related to #…` for other links.
 
 Report:
 

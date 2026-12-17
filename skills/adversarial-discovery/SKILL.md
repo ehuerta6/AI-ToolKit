@@ -5,6 +5,8 @@ description: Orchestrate evidence-backed, independent analysis and review for co
 
 # Adversarial discovery
 
+When saving work, follow project conventions. Otherwise use descriptive headings and kebab-case filenames. Link related sections by name without introducing numeric identifiers.
+
 Use this workflow when uncertainty, competing options, cross-cutting constraints, or decision impact make independent analysis useful. Route simple requirements and settled decisions through the ordinary workflow; use `product-grill` for unresolved product requirements when the user should not choose technical internals, and `grill-me` for technical or combined product and technical clarification.
 
 ## Process
@@ -24,7 +26,7 @@ Use this workflow when uncertainty, competing options, cross-cutting constraints
 
 Keep a compact Markdown record in the consuming project's repository, adapting paths and fields to local conventions. Include:
 
-- **Baseline:** questions and stable IDs; options; constraints; source references/revisions; draft-spec revision or hash; budget; requested and actual analyst counts.
+- **Baseline:** questions and stable references (descriptive headings suffice); options; constraints; source references/revisions; draft-spec revision or hash; budget; requested and actual analyst counts.
 - **Analysis records:** one per execution that actually occurred, with analyst/lens, baseline revision, evidence and source revisions, findings, and isolation limits.
 - **Debate:** for each material decision, initial options, concise challenge and rebuttal summaries, evidence and source revisions, falsification conditions, position changes, deciding reasons, rejected alternatives, minority objections, unresolved disagreement, and approval state. Link to the actual analysis records; do not reproduce full transcripts or private chain-of-thought.
 - **Synthesis:** evidence-backed agreements, dissent, correlated assumptions, counterevidence, tradeoffs, unresolved choices, and **Proposed** decisions.

@@ -62,6 +62,12 @@ Avoid phrases such as:
 - "It is important to note"
 - "I hope this helps"
 
+## Reusable artifacts
+
+Follow the project's conventions first. For new specs, decisions, research, debates and plans, use descriptive headings and kebab-case filenames such as `password-recovery.md`. Carry the same domain terms through issues, branches and reviews. Link the authoritative source or section. Name requirements, criteria and batches by outcome and express dependencies separately. Keep existing identifiers when needed.
+
+Start with what the reader needs to decide or do next. Use short sentence-case headings, state each fact once and remove unused sections and prompts. Distinguish unknowns from confirmed absences.
+
 ## Structure
 
 Do not force:

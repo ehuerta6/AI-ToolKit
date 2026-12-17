@@ -1,26 +1,23 @@
-# <Issue title>
+# <Area>: <Action + description>
 
 ## Description
 
-In a few natural sentences, explain what should change, why it matters, and the intended result. Describe the need without prescribing an implementation.
+Explain the problem and desired outcome. Link the parent issue or relevant spec section here when available.
+
+<!-- Keep Description and Acceptance criteria. Remove unused sections and prompts. -->
 
 ## What to build
 
-Describe the complete behavior this issue delivers. Focus on the result rather than a layer-by-layer implementation checklist.
+Add only behavior the description does not cover.
 
 ## Acceptance criteria
 
-- [ ] <observable criterion>
-- [ ] <observable criterion>
-
-## Parent
-
-<parent spec or issue, if any>
+- [ ] <Observable result>
 
 ## Blocked by
 
-None.
+Link blocking issues. When readiness matters, distinguish confirmed absence of blockers from dependencies still to check.
 
 ## Notes
 
-Include only implementation constraints or decisions required to preserve the approved spec. Delete this section when unnecessary.
+Include only constraints or decisions that affect this issue.

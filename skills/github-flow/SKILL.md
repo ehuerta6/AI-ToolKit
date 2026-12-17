@@ -16,9 +16,11 @@ file.
 When no repository convention can be established, use these **self-contained defaults** from the canonical GitHub rule:
 
 - For collaborative work, prefer a short-lived branch from the latest intended target (commonly `main`), with a `feat/`, `fix/`, `docs/`, `refactor/`, `chore/`, or `ci/` prefix when useful.
-- Use Conventional Commit-style messages when the project supplies no convention; keep one logical change per commit/PR.
-- Link implementing PRs to issues with `Closes #<number>` when applicable, reference related issues/PRs (`Related to #<number>`), and check open PRs before starting an issue to avoid duplicate in-progress work. Describe the problem, change, verification, and material limitations without copying the issue wholesale.
-- Report only actually executed checks, distinguishing passed, failed, skipped, and unavailable. Verify the current PR head and required checks before merge.
+- Title issues `Area: Action + description`, for example `Auth: Reject expired reset links`. Link the source when available. Check open PRs before starting an issue.
+- Include the native issue number in the branch when available, as in `feat/143-reject-expired-reset-links`. Otherwise use `feat/reject-expired-reset-links`.
+- Keep one logical change per commit and PR. Use `type(scope): description` for both, for example `feat(auth): reject expired reset links`. Keep the same domain terms throughout.
+- Open the PR with what changed and why. Use `Closes #<number>` only for resolved issues and `Related to #<number>` for other links. Add change lists, comparisons, decisions or rollback guidance only when useful for review. Remove empty sections and prompts.
+- Separate observed check results from material checks skipped or unavailable. Explain gaps and their impact. Verify the current PR head and required checks before merge.
 - Prefer squash merge in collaborative repositories unless the project's workflow says otherwise. **Never infer merge authorization** from CI, reviews, or prior PRs.
 - Protect credentials, tokens, private keys, and local environment files; do not commit them or accidental generated/editor files.
 
