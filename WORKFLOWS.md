@@ -317,7 +317,7 @@ These examples use fictional issues and results. Apply project conventions first
 
 **PR — feat(auth): reject expired reset links.** Branch `feat/143-reject-expired-reset-links`. Closes #143. Related to #144. Boundary unit tests passed. Email delivery remains unverified because the mail sandbox was unavailable.
 
-**Handoff — Finish link validation.** Verify the integrated recovery flow. The token handler on the #143 branch changed after the passing test run. Rerun boundary tests on the current head first, then check the replacement action with #144. Email delivery still needs a working sandbox.
+**Handoff — Finish link validation.** Verify the integrated recovery flow. The token handler on the #143 branch changed after boundary tests passed on `a1b2c3d`. Rerun boundary tests on the current head first, then check the replacement action with #144. Email delivery still needs a working sandbox.
 
 ## Continue work elsewhere
 

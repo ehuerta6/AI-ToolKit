@@ -85,7 +85,7 @@ Use the project's existing test and validation strategy where possible. For inte
 
 List unresolved decisions that would require guessing during implementation.
 
-Use `None` when no meaningful questions remain.
+Omit this section when no meaningful questions remain.
 
 ## Rules
 
