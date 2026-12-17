@@ -1,38 +1,17 @@
-# Plan: <feature name>
+# <Descriptive outcome>
 
-## Source
-
-- Spec: <link/path>
-- Parent issue: <issue or none>
+State the intended result and link the source issue or specification.
 
 ## Approach
 
-Briefly describe the implementation strategy.
+Explain the strategy briefly. Include existing patterns, risks and mitigations, or exclusions only when they affect execution.
 
-## Existing patterns to reuse
+## Work and verification
 
-- <pattern/module/convention>
+Describe each step under a descriptive heading or use one line for a small change. Place prerequisites beside the work they gate. Pair each critical outcome with a proposed check, including how to verify the combined result.
 
-## Work breakdown
+## Parallel work
 
-1. <implementation step>
-2. <implementation step>
-3. <implementation step>
+For independent tasks, propose a specialist, scope, deliverable and integration check for each. Identify shared interfaces and sequence conflicting edits. Omit this section for a single task.
 
-## Dependencies
-
-- <dependency or blocker>
-
-## Risks
-
-- <risk and mitigation>
-
-## Verification
-
-- <focused verification>
-- <repository checks>
-- <manual verification if needed>
-
-## Out of scope
-
-- <work intentionally excluded>
+Planning starts no workers. During authorized execution, run independent tasks concurrently when the project and runtime permit. With one worker, proceed sequentially. Explain any fallback and report actual assignments and verification gaps separately from the plan.

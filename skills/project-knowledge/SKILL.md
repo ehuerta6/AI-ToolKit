@@ -36,7 +36,7 @@ Record knowledge when it is likely to change a future decision or prevent repeat
 
 Before writing, check whether the information already belongs in a canonical project source or an existing note. Link to that source instead of copying its contents. Do not copy credentials, secrets, private data, or entire issue and pull request histories.
 
-For a decision, use `templates/DECISION.md` when available. Otherwise use plain Markdown with a descriptive filename and clearly state its status, context, decision, rationale, evidence, consequences, and any decision it replaces. Link to the approval source. Label approved future intent separately from implemented behavior; update `docs/` only when behavior is verified.
+For a decision, use the project’s format or plain Markdown with a descriptive heading and kebab-case filename and clearly state its status, context, decision, rationale, evidence, consequences, and any decision it replaces. Link to the approval source. Label approved future intent separately from implemented behavior; update `docs/` only when behavior is verified.
 
 ## Reconcile and maintain
 

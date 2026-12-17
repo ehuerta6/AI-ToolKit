@@ -5,6 +5,8 @@ description: Coordinate an adaptive end-to-end design phase for a product or maj
 
 # Adversarial design
 
+When saving work, follow project conventions. Otherwise use descriptive headings and kebab-case filenames. Link related sections by name without introducing numeric identifiers.
+
 Use for a product idea or major feature whose implementation depends on
 multiple unresolved product, behavior, or architecture decisions. Coordinate
 existing project discovery and design capabilities into one coherent Design
@@ -73,11 +75,11 @@ iterate only where a later finding exposes an upstream conflict.
    universal checklist.
 8. **Consolidate the Design Package.** The coordinator is the single writer of
    the evolving design. Assemble requirements and findings with source links,
-   decision IDs, affected requirements, and revision traceability. Use
-   `templates/DECISION.md` for durable non-obvious choices when useful. Use
+   stable decision references, affected requirements, and revision traceability. Use
+   a short decision record for durable non-obvious choices when useful. Use
    `to-spec` to structure only resolved and approved decisions; it does not
    conduct discovery or turn proposals into confirmed requirements. Adapt
-   `templates/SPEC.md` to local conventions. Keep the package in one or more
+   the specification to local conventions. Keep the package in one or more
    project-local documents according to its size; do not create a mandatory
    file tree or duplicate source material.
 9. **Review and simulate implementation readiness.** When a specification
@@ -87,7 +89,7 @@ iterate only where a later finding exposes an upstream conflict.
    contracts, observable behavior, tests, edge and failure cases, and an
    implementation order without writing production code. Ask: **What would an
    implementer still have to guess?** Report exact blocking requirements or
-   decision IDs. If isolation is unavailable, disclose that limitation and
+   stable decision references. If isolation is unavailable, disclose that limitation and
    perform only an explicitly non-independent self-check.
 10. **Offer a design playback when useful.** For broad products or when
     misunderstanding is plausible, explain the complete product in readable

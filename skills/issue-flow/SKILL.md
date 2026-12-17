@@ -9,7 +9,7 @@ Use this skill to plan implementation across existing GitHub Issues and prepare 
 
 It does not create or change issues, implement work, open pull requests, or merge changes. Those actions require a separate request.
 
-Recognize requests such as “Arma un flow”, “plan the open issues”, “update the flow”, or “Orchestrator for Batch 2”. Respond in the user's language.
+Recognize requests such as “Arma un flow”, “plan the open issues”, “update the flow”, or “Orchestrator for Link Validation”. Respond in the user's language.
 
 ## Choose a mode
 
@@ -46,7 +46,7 @@ Identify completed or already-satisfied work, external blockers, shared prerequi
 
 ### 3. Build practical batches
 
-Group work into the fewest useful batches without hiding real gates. Batch numbering describes execution order, not issue priority.
+Group work into the fewest useful batches without hiding real gates. Name batches by outcome, such as “Link validation”. Show execution order through prerequisites. Follow project conventions first and otherwise use kebab-case filenames for saved plans.
 
 For each batch include:
 
@@ -57,20 +57,20 @@ For each batch include:
 - merge gates and verification requirements drawn from repository policy;
 - what must be true before the next batch starts.
 
-Prefer a small number of independent workstreams. Use separate implementers only when the work is genuinely independent and the environment supports them. Serialize overlapping edits or define an integration checkpoint. If parallel agents are unavailable or add overhead, give a sequential strategy.
+Propose concurrent specialists for independent work. Identify each owner, scope, deliverable and integration check. Sequence conflicting edits and dependent work only. For a single task, a short description and check suffice. Planning never starts workers.
 
 ### 4. Present the plan
 
 Start with a brief summary: issues considered, number of batches, main dependencies, useful parallel work, and blockers.
 
-For each batch use a compact table:
+For complex batches use a compact table:
 
 | Issue | Scope | Dependencies | Execution | Conflict risk |
 | --- | --- | --- | --- | --- |
 
 Then state the execution strategy, merge gate, and next-batch prerequisites. End with the order of batches and the workstreams that can run concurrently.
 
-Use the existing `templates/BATCH.md` when the user wants a durable batch record or an execution prompt saved. Otherwise, return the plan in the conversation. Do not modify issues to create a plan.
+Save the plan or prompt in the project’s preferred format when the user wants a durable batch record or an execution prompt saved. Otherwise, return the plan in the conversation. Do not modify issues to create a plan.
 
 ## Orchestrate
 
@@ -95,9 +95,7 @@ Generate one copy-paste-ready prompt for the selected batch. It must stand alone
 
 ### Execution strategy
 
-State what is sequential and what may run in parallel, with a reason. Assign distinct ownership when multiple implementers help. Identify shared files or interfaces, coordination points, and how completed work will be integrated.
-
-Use subagents, worktrees, or independent branches only when supported and useful. Include a sequential fallback when parallel execution is unavailable.
+Instruct the coordinator to dispatch independent tasks concurrently during authorized execution when the project and runtime permit. Specify each specialist’s scope, deliverable and integration check. Identify shared interfaces and serialize only dependent or conflicting edits. If a split is infeasible, explain why and continue available work sequentially. Require independent review of each completed item unless the project or approved batch explicitly waives it. Have the coordinator verify the combined result.
 
 ### Implementation and verification
 
@@ -109,7 +107,7 @@ Derive checks from the repository. Name only commands and manual checks that exi
 
 Follow the target repository's branch, commit, and pull request rules. Respect dependency-aware merge order and gates. Do not assume direct commits to `main`, permission to merge, or authorization to deploy. Keep implementers at the repository's expected review boundary.
 
-Require a final report with completed issues, pull requests and their status, verification results, blockers, deviations, remaining work, and whether the next batch is ready.
+Require a final report with actual assignments, fallback reasons, completed issues, pull requests and their status, verification results, blockers, deviations, remaining work, and whether the next batch is ready.
 
 Generating a prompt does not execute it. Do not change GitHub state while planning or preparing the prompt.
 

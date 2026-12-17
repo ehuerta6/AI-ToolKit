@@ -45,11 +45,10 @@ export const playbooks: Playbook[] = [
     modelBudget: "Strongest reasoning model for blind passes, rebuttal, and synthesis.",
     decisionGate: "Human approval required; minority objections with hard evidence stay visible.",
     kickoffPrompt:
-      "Run the Multi-Agent Debate & Decision Council runbook using skills/adversarial-discovery/SKILL.md: freeze the decision & constraints, run 3 independent blind passes with distinct lenses, run at most 2 evidence-backed challenge rounds (no changing positions without new evidence), preserve minority dissent, and record a Proposed decision in templates/DECISION.md.",
+      "Run the Multi-Agent Debate & Decision Council runbook using skills/adversarial-discovery/SKILL.md: freeze the decision & constraints, run 3 independent blind passes with distinct lenses, run at most 2 evidence-backed challenge rounds (no changing positions without new evidence), preserve minority dissent, and record a Proposed decision with its rationale and evidence.",
     steps: [
       { label: "adversarial-discovery", path: "skills/adversarial-discovery/SKILL.md", kind: "skill" },
       { label: "research-and-compare", path: "skills/research-and-compare/SKILL.md", kind: "skill", optional: true },
-      { label: "DECISION.md", path: "templates/DECISION.md", kind: "template" },
       { label: "spec-reviewer", path: "agents/spec-reviewer.md", kind: "agent", optional: true },
     ],
     rules: ["rules/context.md", "rules/writing.md"],
@@ -60,11 +59,11 @@ export const playbooks: Playbook[] = [
     title: "Adversarial Product & Architecture Design",
     signal: "Major product or complex feature with multiple unresolved design decisions",
     summary:
-      "Ground in project sources, build a Decision Dependency Graph, selectively run adversarial-discovery + disposable prototypes, consolidate into SPEC.md, and simulate implementation readiness before coding.",
+      "Ground in project sources, build a Decision Dependency Graph, selectively run adversarial-discovery + disposable prototypes, consolidate into a project specification, and simulate implementation readiness before coding.",
     modelBudget: "Strongest reasoning model across discovery, architecture trade-offs, and spec review.",
     decisionGate: "Label SPEC implementation-ready only with 0 blocking guesswork + explicit owner approval.",
     kickoffPrompt:
-      "Run the Adversarial Product & Architecture Design runbook using skills/adversarial-design/SKILL.md: ground in existing docs/code, map open decisions by dependency, use adversarial-discovery only for contested decisions, prototype ungrillable forks, draft templates/SPEC.md, and run agents/spec-reviewer.md before requesting approval.",
+      "Run the Adversarial Product & Architecture Design runbook using skills/adversarial-design/SKILL.md: ground in existing docs/code, map open decisions by dependency, use adversarial-discovery only for contested decisions, prototype ungrillable forks, draft a specification, and run agents/spec-reviewer.md before requesting approval.",
     steps: [
       { label: "adversarial-design", path: "skills/adversarial-design/SKILL.md", kind: "skill" },
       { label: "product-grill / grill-me", path: "skills/product-grill/SKILL.md", kind: "skill" },
@@ -148,7 +147,6 @@ export const playbooks: Playbook[] = [
     steps: [
       { label: "research-and-compare", path: "skills/research-and-compare/SKILL.md", kind: "skill" },
       { label: "adversarial-discovery", path: "skills/adversarial-discovery/SKILL.md", kind: "skill", optional: true },
-      { label: "DECISION.md", path: "templates/DECISION.md", kind: "template" },
       { label: "research-workspace", path: "project-instructions/research-workspace.md", kind: "instruction", optional: true },
     ],
     rules: ["rules/context.md", "rules/writing.md"],
@@ -168,7 +166,6 @@ export const playbooks: Playbook[] = [
       { label: "research-and-compare", path: "skills/research-and-compare/SKILL.md", kind: "skill" },
       { label: "adversarial-discovery", path: "skills/adversarial-discovery/SKILL.md", kind: "skill" },
       { label: "project-viability", path: "skills/project-viability/SKILL.md", kind: "skill", optional: true },
-      { label: "DECISION.md", path: "templates/DECISION.md", kind: "template" },
     ],
     rules: ["rules/context.md", "rules/writing.md"],
   },
@@ -186,7 +183,6 @@ export const playbooks: Playbook[] = [
     steps: [
       { label: "research-and-compare", path: "skills/research-and-compare/SKILL.md", kind: "skill" },
       { label: "project-knowledge", path: "skills/project-knowledge/SKILL.md", kind: "skill", optional: true },
-      { label: "DECISION.md", path: "templates/DECISION.md", kind: "template", optional: true },
     ],
     rules: ["rules/context.md", "rules/writing.md"],
   },
@@ -202,7 +198,7 @@ export const playbooks: Playbook[] = [
     modelBudget: "Strongest model for grilling, spec review, and PR review; standard model for scoped implementation.",
     decisionGate: "Approved SPEC + green verification evidence + independent PR review ready.",
     kickoffPrompt:
-      "Run the Idea to Shipped Feature runbook: clarify requirements via product-grill or grill-me, write templates/SPEC.md with to-spec, review with agents/spec-reviewer.md, slice via to-issues, implement via implement-issue + verify-change, and finish with agents/pr-reviewer.md + github-flow.",
+      "Run the Idea to Shipped Feature runbook: clarify requirements via product-grill or grill-me, write a specification with to-spec, review with agents/spec-reviewer.md, slice via to-issues, implement via implement-issue + verify-change, and finish with agents/pr-reviewer.md + github-flow.",
     steps: [
       { label: "project-viability", path: "skills/project-viability/SKILL.md", kind: "skill", optional: true },
       { label: "grill-me", path: "skills/grill-me/SKILL.md", kind: "skill" },
@@ -248,10 +244,10 @@ export const playbooks: Playbook[] = [
     modelBudget: "Strongest model for wave orchestration and review; standard model for isolated issue workers.",
     decisionGate: "Every wave PR passes independent review + checks on current head SHA before owner merge.",
     kickoffPrompt:
-      "Run the Multi-Issue Batch Execution runbook: plan dependency waves using skills/issue-flow/SKILL.md and templates/BATCH.md, then execute approved waves via agents/batch-orchestrator.md with independent agents/pr-reviewer.md gates.",
+      "Run the Multi-Issue Batch Execution runbook: plan dependency waves using skills/issue-flow/SKILL.md, then execute approved waves via agents/batch-orchestrator.md with independent agents/pr-reviewer.md gates.",
     steps: [
       { label: "issue-flow", path: "skills/issue-flow/SKILL.md", kind: "skill" },
-      { label: "BATCH.md", path: "templates/BATCH.md", kind: "template" },
+      { label: "PLAN.md", path: "templates/PLAN.md", kind: "template", optional: true },
       { label: "batch-orchestrator", path: "agents/batch-orchestrator.md", kind: "agent" },
       { label: "pr-reviewer", path: "agents/pr-reviewer.md", kind: "agent" },
       { label: "retro", path: "skills/retro/SKILL.md", kind: "skill", optional: true },
@@ -268,9 +264,8 @@ export const playbooks: Playbook[] = [
     modelBudget: "Strongest model for root-cause diagnosis; standard model for regression test and PR.",
     decisionGate: "Bug reproduced before fix + regression test fails without fix and passes with fix.",
     kickoffPrompt:
-      "Run the Bug Investigation & Regression Fix runbook: capture steps in templates/BUG_REPORT.md, diagnose root cause with skills/debug-with-evidence/SKILL.md, add a regression test with agents/test-engineer.md, and verify via skills/verify-change/SKILL.md.",
+      "Run the Bug Investigation & Regression Fix runbook: capture reproduction steps and expected vs. actual behavior, diagnose root cause with skills/debug-with-evidence/SKILL.md, add a regression test with agents/test-engineer.md, and verify via skills/verify-change/SKILL.md.",
     steps: [
-      { label: "BUG_REPORT.md", path: "templates/BUG_REPORT.md", kind: "template" },
       { label: "debug-with-evidence", path: "skills/debug-with-evidence/SKILL.md", kind: "skill" },
       { label: "test-engineer", path: "agents/test-engineer.md", kind: "agent" },
       { label: "verify-change", path: "skills/verify-change/SKILL.md", kind: "skill" },
@@ -343,15 +338,14 @@ export const playbooks: Playbook[] = [
     title: "Session Handoff & Coding-Agent Delegation",
     signal: "Transfer unfinished work to a fresh chat or dispatch a scoped coding agent",
     summary:
-      "Package compact pointers (never full doc dumps) into HANDOFF.md or AGENT_TASK.md, hand off cleanly, and independently inspect returned diffs and check outputs instead of trusting self-reports.",
+      "Package compact pointers (never full doc dumps) into HANDOFF.md, hand off cleanly, and independently inspect returned diffs and check outputs instead of trusting self-reports.",
     modelBudget: "Standard model for handoff packaging; independent inspection on return.",
     decisionGate: "Returned claims independently checked against actual diff and executed commands.",
     kickoffPrompt:
-      "Run the Session Handoff & Coding-Agent Delegation runbook using skills/handoff/SKILL.md and templates/HANDOFF.md (or templates/AGENT_TASK.md for dispatching a coding agent): include only pointers, confirmed decisions, current state, verification gaps, and the exact next action.",
+      "Run the Session Handoff & Coding-Agent Delegation runbook using skills/handoff/SKILL.md and templates/HANDOFF.md: include only pointers, confirmed decisions, current state, verification gaps, and the exact next action.",
     steps: [
       { label: "handoff", path: "skills/handoff/SKILL.md", kind: "skill" },
       { label: "HANDOFF.md", path: "templates/HANDOFF.md", kind: "template" },
-      { label: "AGENT_TASK.md", path: "templates/AGENT_TASK.md", kind: "template", optional: true },
       { label: "verify-change", path: "skills/verify-change/SKILL.md", kind: "skill", optional: true },
     ],
     rules: ["rules/context.md", "rules/definition-of-done.md"],

@@ -5,6 +5,8 @@ description: Research a question and compare options using current, traceable ev
 
 # Research and compare
 
+When saving work, follow project conventions. Otherwise use descriptive headings and kebab-case filenames. Link related sections by name without introducing numeric identifiers.
+
 Use this skill when a decision depends on external evidence or a structured comparison of options.
 
 ## Process

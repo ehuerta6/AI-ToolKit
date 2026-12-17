@@ -1,5 +1,5 @@
 name: Issue
-description: Propose a focused change with a clear goal and acceptance criteria.
+description: "Use a title like 'Auth: Reject expired reset links' and describe the outcome."
 title: ""
 labels: []
 assignees: []
@@ -8,7 +8,7 @@ body:
     id: description
     attributes:
       label: Description
-      description: In a few natural sentences, explain what should change, why it matters, and the intended result. Describe the need without prescribing an implementation.
+      description: Explain the problem and desired outcome. Link the parent issue or relevant spec section here when available.
       placeholder: Explain the need and intended result.
     validations:
       required: true
@@ -16,8 +16,7 @@ body:
     id: what_to_build
     attributes:
       label: What to build
-      description: Describe the complete behavior this issue delivers. Focus on the result rather than a layer-by-layer implementation checklist.
-      placeholder: Describe the expected end-to-end behavior.
+      description: Add only behavior the description does not cover.
     validations:
       required: false
   - type: textarea
@@ -30,19 +29,13 @@ body:
         - [ ] <observable criterion>
     validations:
       required: true
-  - type: textarea
-    id: parent
-    attributes:
-      label: Parent or related context (optional)
-      description: Link a parent spec, issue, or other relevant context.
   - type: input
     id: blocked_by
     attributes:
       label: Blocked by (optional)
-      description: List blocking issues (e.g., #12, #15) or leave empty if none.
-      placeholder: None
+      description: Link blocking issues. When readiness matters, distinguish confirmed absence of blockers from dependencies still to check.
   - type: textarea
     id: notes
     attributes:
-      label: Constraints or notes (optional)
+      label: Notes (optional)
       description: Include only decisions or constraints needed to preserve the approved scope.

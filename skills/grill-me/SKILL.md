@@ -31,7 +31,7 @@ The goal is shared understanding, not implementation.
    - check proposed behavior against established decisions and relevant existing code, and surface contradictions;
    - use concrete edge cases to test domain boundaries.
 9. When terminology has been resolved and will recur, consider proposing a project-specific `GLOSSARY.md` containing domain terms and their meanings only. Do not include implementation details, use it as a scratchpad, or create one automatically.
-10. When a decision is important, non-obvious, and likely to matter later, consider recording it with the existing `templates/DECISION.md`. Skip routine or easily reversible choices. Do not create a record automatically.
+10. When a decision is important, non-obvious, and likely to matter later, consider recording it with its rationale and consequences. Skip routine or easily reversible choices. Do not create a record automatically.
 11. If a concrete uncertainty is best answered by trying alternatives, the optional `prototype` workflow may be used before `to-spec`. Keep grilling focused on the unresolved question; do not turn it into implementation or document generation.
 
 ## Rules

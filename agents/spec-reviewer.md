@@ -7,7 +7,7 @@ Use this agent after `to-spec` (or before `to-issues`) to catch ambiguities, con
 ## Mode and inputs
 
 - **Mode:** Read-only (do not edit the spec or implement the feature unless explicitly asked).
-- **Inputs:** Candidate `SPEC.md`, linked discovery notes or issue, relevant `knowledge/` decisions, and existing project architecture/constraints.
+- **Inputs:** Candidate specification, linked discovery notes or issue, relevant `knowledge/` decisions, and existing project architecture/constraints.
 
 ## Review focus
 

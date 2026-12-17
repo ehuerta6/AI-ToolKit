@@ -91,6 +91,8 @@ Keep the repository working between stages whenever practical. If even bounded b
 
 ### 6. Present the proposed breakdown
 
+Follow project conventions first. Otherwise use `Area: Action + description`, for example `Auth: Reject expired reset links`. Reuse the spec’s terms and let GitHub assign the issue number.
+
 Before creating GitHub Issues, show:
 
 1. issue title;
@@ -105,32 +107,13 @@ Ask for approval when the user has not already explicitly authorized creating th
 
 Create blockers before dependent issues so dependency references can use real issue numbers.
 
-Use this structure:
+Unless the project specifies another format, use these sentence-case headings in order. Keep Description and Acceptance criteria for every issue. Omit unused headings and prompts.
 
-## Parent
-
-Reference the parent spec or parent GitHub Issue.
-
-## What to build
-
-Describe the behavior delivered by this issue from the project's perspective.
-
-## Acceptance criteria
-
-- [ ] Observable criterion
-- [ ] Observable criterion
-
-## Blocked by
-
-Reference blocking issues.
-
-Use `None` when the issue can start immediately.
-
-## Notes
-
-Include only implementation constraints or decisions needed to preserve the spec.
-
-Omit this section when unnecessary.
+- **Description** — Explain the problem and desired outcome. Link the parent issue or relevant spec section here when available.
+- **What to build** — Add only behavior the description does not cover.
+- **Acceptance criteria** — Write a checklist of observable outcomes.
+- **Blocked by** — Link genuine blockers by issue number. When readiness matters, distinguish checked and clear from dependencies still to check.
+- **Notes** — Include only constraints or decisions that affect this issue.
 
 ### 8. Connect the graph
 
@@ -147,7 +130,7 @@ The parent should make it easy to discover the complete implementation set.
 - Do not invent requirements.
 - Prefer vertical slices.
 - Do not create one issue per technical layer.
-- Do not include exact file paths unless they are a required constraint.
+- Avoid prescribing implementation paths unless required. Keep links to source documents.
 - Do not prescribe implementation details the spec does not require.
 - Preserve project terminology.
 - Acceptance criteria describe behavior, not implementation steps.
